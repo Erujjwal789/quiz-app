@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="quiz-container">
+    <!-- Start Screen -->
+    <div id="start-screen">
+      <h1>Quiz App 🏆</h1>
+      <div class="input-group">
+        <label for="username">Enter Your Name:</label>
+        <input type="text" id="username" placeholder="Your name" />
+      </div>
+      <button id="start-btn">Start Quiz</button>
+      <div class="mode-switch">
+        <span>🌙</span>
+        <label class="switch">
+          <input type="checkbox" id="dark-toggle">
+          <span class="slider"></span>
+        </label>
+        <span>☀️</span>
+      </div>
+      <div class="leaderboard-preview">
+        <h3>Top 5 Leaderboard</h3>
+        <ol id="leaderboard-start"></ol>
+      </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quiz-screen" class="hide">
+      <div class="top-row">
+        <div id="timer">Time Left: <span id="time">60</span>s</div>
+        <div class="mode-switch-small">
+          <label class="switch">
+            <input type="checkbox" id="dark-toggle-quiz">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div id="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+
+      <h3 id="question-number"></h3>
+      <h2 id="question">Question here...</h2>
+      <div id="options"></div>
+      <button id="next-btn" class="hide">Next</button>
+    </div>
+
+    <!-- Result Screen -->
+    <div id="result-container" class="hide">
+      <h2>Hey <span id="display-name"></span>, Your Score: <span id="score"></span></h2>
+      <p id="emoji"></p>
+      <p>🏅 High Score: <span id="high-score"></span></p>
+
+      <div class="leaderboard-full">
+        <h3>Top 5 Leaderboard</h3>
+        <ol id="leaderboard-list"></ol>
+      </div>
+
+      <div class="statistics">
+        <h3>📈 Your Stats</h3>
+        <p>Accuracy: <span id="accuracy"></span>%</p>
+        <p>Average Time per Question: <span id="avg-time"></span> sec</p>
+      </div>
+
+      <div class="actions">
+        <button onclick="restartQuiz()">Play Again</button>
+        <button onclick="clearLeaderboard()">Clear Leaderboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
